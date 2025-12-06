@@ -1,0 +1,201 @@
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #faf8ef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 40px;
+}
+
+h1 {
+  margin: 0 0 10px;
+  color: #776e65;
+}
+
+.game-container {
+  background: #bbada0;
+  padding: 15px;
+  border-radius: 6px;
+  display: inline-block;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 270px; /* グリッド全体と同じ幅に調整 */
+  margin: 0 auto 10px auto; /* 中央揃え */
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.score-box {
+  background: #bbada0;
+  color: #f9f6f2;
+  padding: 10px 15px;
+  border-radius: 4px;
+  text-align: center;
+  min-width: 80px;
+}
+
+.score-label {
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.score-value {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+button {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background: #8f7a66;
+  color: #f9f6f2;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.grid {
+  background: #bbada0;
+  border-radius: 6px;
+  padding: 10px;
+  position: relative;
+  width: 250px; /* 4 * 60px + 3 * 10px = 270px（内容）+ 20px（パディング）= 290px */
+  height: 250px;
+  margin: 0 auto; /* 中央揃え */
+}
+
+.background-cell {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  background: #cdc1b4;
+}
+
+.cell {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  background: #ccc0b3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #776e65;
+  transition: left 0.15s ease-in-out, top 0.15s ease-in-out;
+  z-index: 1; /* タイルを背景より上に表示 */
+}
+
+.cell.tile-new {
+  animation: tile-appear 0.2s ease-in-out;
+}
+
+.cell.tile-merged {
+  animation: tile-merge 0.15s ease-in-out;
+}
+
+@keyframes tile-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tile-merge {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* タイルの色分け */
+.v-0  { background: #cdc1b4; }
+.v-2  { background: #eee4da; color: #776e65; }
+.v-4  { background: #ede0c8; color: #776e65; }
+.v-8  { background: #f2b179; color: #f9f6f2; }
+.v-16 { background: #f59563; color: #f9f6f2; }
+.v-32 { background: #f67c5f; color: #f9f6f2; }
+.v-64 { background: #f65e3b; color: #f9f6f2; }
+.v-128{ background: #edcf72; color: #f9f6f2; font-size: 20px; }
+.v-256{ background: #edcc61; color: #f9f6f2; font-size: 20px; }
+.v-512{ background: #edc850; color: #f9f6f2; font-size: 20px; }
+.v-1024{background: #edc53f; color: #f9f6f2; font-size: 18px; }
+.v-2048{background: #edc22e; color: #f9f6f2; font-size: 18px; }
+
+.hint {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #776e65;
+  text-align: center;
+}
+
+/* 攻略表示用のスタイル */
+.hint-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.direction-hint {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  background: rgba(119, 110, 101, 0.9);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  border: 2px solid #ffffff;
+}
+
+.direction-hint.show {
+  opacity: 1;
+}
+
+.direction-hint.best {
+  background: rgba(237, 194, 46, 0.95);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(237, 194, 46, 0.6);
+}
+
+.direction-hint.good {
+  background: rgba(119, 110, 101, 0.8);
+  color: #ffffff;
+}

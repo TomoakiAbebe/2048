@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>2048</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>2048</h1>
+  <div class="game-container">
+    <div class="top-bar">
+      <div class="score-box">
+        <div class="score-label">SCORE</div>
+        <div class="score-value" id="score">0</div>
+      </div>
+      <div class="controls">
+        <button id="hint-toggle">攻略表示</button>
+        <button id="restart">リスタート</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- JSでセルを生成 -->
+      <div class="hint-overlay" id="hint-overlay">
+        <!-- 攻略表示用のレイヤ -->
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">
+    ↑ ↓ ← → の矢印キーでプレイできます。
+  </div>
+
+  <script src="game.js"></script>
+  <script src="ai.js"></script>
+</body>
+</html>
